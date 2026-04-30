@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Prediction Result</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            height: 100vh;
+            background: url("{{ url_for('static', filename='background_image.png') }}") no-repeat center center/cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        body::before {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.65);
+            top: 0;
+            left: 0;
+            z-index: 0;
+        }
+
+        .card {
+            position: relative;
+            z-index: 1;
+            background: white;
+            width: 520px;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 12px 35px rgba(0,0,0,0.5);
+        }
+
+        h2 {
+            text-align: center;
+            color: #1b5e20;
+            margin-bottom: 25px;
+        }
+
+        .prediction {
+            font-size: 20px;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 10px;
+            color: #2e7d32;
+        }
+
+        .confidence {
+            text-align: center;
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+
+        .high {
+            text-align: center;
+            color: #2e7d32;
+            font-weight: bold;
+        }
+
+        .moderate {
+            text-align: center;
+            color: #ff9800;
+            font-weight: bold;
+        }
+
+        .low {
+            text-align: center;
+            color: #d32f2f;
+            font-weight: bold;
+        }
+
+        hr {
+            margin: 25px 0;
+            border: 0.5px solid #ddd;
+        }
+
+        .info {
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .explanation {
+            font-size: 14px;
+            margin-top: 10px;
+            line-height: 1.6;
+        }
+
+        ul {
+            margin-top: 8px;
+            padding-left: 18px;
+        }
+
+        li {
+            margin-bottom: 6px;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 12px;
+            background-color: #1b5e20;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 15px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: #0d3b12;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <h2>🌿 Disease Prediction Result</h2>
+
+    <div class="info"><strong>🌱 Detected Plant:</strong> {{ result_data.plant_name }}</div>
+    <div class="info"><strong>🔬 Scientific Name:</strong> {{ result_data.scientific_name }}</div>
+
+    <div class="prediction">
+        🦠 {{ result_data.prediction }}
+    </div>
+
+    <div class="confidence">
+        📊 Confidence: {{ result_data.confidence }}%
+    </div>
+
+    {% if result_data.confidence_level == "High" %}
+        <div class="high">✅ Confidence Level: High</div>
+    {% elif result_data.confidence_level == "Moderate" %}
+        <div class="moderate">⚠️ Confidence Level: Moderate</div>
+    {% else %}
+        <div class="low">❌ Confidence Level: Low</div>
+    {% endif %}
+
+    <hr>
+
+    <div class="info">🎞 Total Frames Extracted: {{ result_data.total_frames }}</div>
+    <div class="info">🧮 Frames Used for Prediction: {{ result_data.used_frames }}</div>
+
+    <div class="explanation">
+        <strong>📝 Explanation:</strong><br>
+        {{ result_data.reason }}
+    </div>
+
+    <hr>
+    <div class="explanation">
+        <strong>💊 Basic Remedy:</strong>
+        <ul>
+        {% for line in result_data.remedy.split('\n') %}
+            {% if line.strip() %}
+                <li>{{ line.replace('•','') }}</li>
+            {% endif %}
+        {% endfor %}
+        </ul>
+    </div>
+    <form action="/" method="GET">
+        <button>🔄 Analyze Another Video</button>
+    </form>
+
+</div>
+
+</body>
+</html>

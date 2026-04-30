@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.pkl
+*.pth
+venv/
+PlantVillage/
+static/uploads/

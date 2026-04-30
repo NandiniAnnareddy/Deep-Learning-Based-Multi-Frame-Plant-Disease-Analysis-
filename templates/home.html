@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Plant Disease Detection</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            height: 100vh;
+            background: url("{{ url_for('static', filename='background_image.png') }}") no-repeat center center/cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Dark overlay */
+        body::before {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            top: 0;
+            left: 0;
+            z-index: 0;
+        }
+
+        .card {
+            position: relative;
+            z-index: 1;
+            background: white;
+            width: 420px;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 12px 35px rgba(0,0,0,0.4);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #1b5e20;
+        }
+
+        label {
+            display: block;
+            margin-top: 20px;
+            font-weight: 600;
+            font-size: 14px;
+            color: #333;
+        }
+
+        select, input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 8px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+            outline: none;
+        }
+
+        select:focus, input:focus {
+            border-color: #1b5e20;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 30px;
+            padding: 12px;
+            background-color: #1b5e20;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #0d3b12;
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 13px;
+            color: #555;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+
+    <h2>🌿 Multi-View Plant Disease Detection</h2>
+
+    <form action="/predict" method="POST" enctype="multipart/form-data">
+
+        <label for="plant">🌱 Select Plant</label>
+        <select name="plant" required>
+            <option value="">-- Select Plant --</option>
+            <option value="Tomato">Tomato</option>
+            <option value="Potato">Potato</option>
+            <option value="Pepper">Pepper</option>
+        </select>
+
+        <label for="video">🎥 Upload Leaf Video</label>
+        <input type="file" name="video" accept="video/*" required>
+
+        <button type="submit">🔍 Analyze Video</button>
+
+    </form>
+
+    <div class="subtitle">
+        Deep Learning Based Multi-Frame Disease Analysis
+    </div>
+
+</div>
+
+</body>
+</html>
